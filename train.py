@@ -20,20 +20,36 @@ def train_and_evaluate():
     X_train, y_train, X_test, y_test = get_data()
 
     # TODO: instantiate your model, CrossEntropyLoss, and an optimiser.
-    model = None
-    criterion = None
-    optimiser = None
+    model = MyClassifier()
+    criterion = nn.CrossEntropyLoss()
+    optimiser = torch.optim.Adam(model.parameters(), lr = 0.01)
 
     # TODO: choose an epoch count.
-    num_epochs = 0
+    num_epochs = 300
     train_loss_history = []
 
+
     # TODO: training loop — zero_grad -> forward -> loss -> backward -> step
+    model.train()
+
     for _ in range(num_epochs):
-        pass
+        #pass
+        optimiser.zero_grad()
+        logits = model(X_train)
+        loss = criterion(logits, y_train)
+        loss.backward()
+        optimiser.step()
+        train_loss_history.append(loss.item()) 
+
 
     # TODO: compute test_accuracy in eval mode inside torch.no_grad()
     test_accuracy = 0.0
+    model.eval()
+
+    with torch.no_grad():
+        logits = model(X_test)
+        prediction = logits.argmax(dim=1)
+        test_accuracy = (prediction == y_test).float().mean().item()
 
     return train_loss_history, test_accuracy
 

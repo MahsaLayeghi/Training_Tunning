@@ -16,8 +16,16 @@ class MyClassifier(nn.Module):
     def __init__(self):
         super().__init__()
         # TODO: define your layers.
-        raise NotImplementedError("design MyClassifier")
+        #raise NotImplementedError("design MyClassifier")
+        self.layers = nn.Sequential(
+            nn.Linear(2,32), #2 input feature because each input has two features
+            nn.ReLU(), #allows the model to learn nonlinear relationships
+            nn.Linear(32,16),
+            nn.ReLU(),
+            nn.Linear(16,3) #3 output neurons because there are 3 classes
+        )
 
     def forward(self, x):
         # TODO: return logits of shape (N, 3)
-        raise NotImplementedError("implement forward()")
+        #raise NotImplementedError("implement forward()")
+        return self.layers(x)
